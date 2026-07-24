@@ -1,0 +1,198 @@
+.dashboard-page {
+  padding-bottom: 60px;
+}
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-radius: 0;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+}
+
+.navbar-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 72px;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.avatar-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--gradient-brand);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 1.2rem;
+  color: white;
+  box-shadow: 0 4px 12px var(--accent-primary-glow);
+}
+
+.user-info h2 {
+  font-size: 1.1rem;
+  line-height: 1.2;
+}
+
+.dashboard-main {
+  margin-top: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+/* Action Grid */
+.action-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.action-card {
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+}
+
+.action-icon-wrapper {
+  width: 72px;
+  height: 72px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+  color: white;
+}
+
+.camera-bg {
+  background: linear-gradient(135deg, var(--accent-primary) 0%, #818cf8 100%);
+  box-shadow: 0 8px 24px var(--accent-primary-glow);
+}
+
+.echo-bg {
+  background: linear-gradient(135deg, var(--accent-secondary) 0%, #f472b6 100%);
+  box-shadow: 0 8px 24px var(--accent-secondary-glow);
+}
+
+.action-card h3 {
+  font-size: 1.4rem;
+}
+
+.action-card p {
+  flex-grow: 1;
+}
+
+.action-card button {
+  width: 100%;
+  margin-top: auto;
+}
+
+/* Sections */
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+  padding-left: 8px;
+}
+
+.text-warning {
+  color: var(--accent-warning);
+}
+
+.empty-state {
+  padding: 32px;
+  text-align: center;
+  grid-column: 1 / -1;
+}
+
+/* Quests Grid */
+.quests-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.quest-card {
+  padding: 20px;
+  border-left: 4px solid var(--accent-warning);
+}
+
+.quest-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.xp-badge {
+  background: rgba(245, 158, 11, 0.15);
+  color: var(--accent-warning);
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+/* Gallery Grid */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.gallery-item {
+  overflow: hidden;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.img-wrapper {
+  width: 100%;
+  height: 180px;
+  background: rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+}
+
+.img-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.gallery-item:hover .img-wrapper img {
+  transform: scale(1.05);
+}
+
+.item-details {
+  padding: 16px;
+}
+
+.item-details h4 {
+  margin-bottom: 6px;
+  text-transform: capitalize;
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
