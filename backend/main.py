@@ -25,20 +25,60 @@ settings = get_settings()
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    global engine
     # Ensure local upload directory exists
     os.makedirs(settings.storage_path, exist_ok=True)
     os.makedirs(os.path.join(settings.storage_path, "builds"), exist_ok=True)
 
     # Initialize Database Tables
-    logger.info("Connecting to Neon DB and initializing tables...")
-    async with engine.begin() as conn:
-        await conn.run_sync(Base.metadata.create_all)
-    logger.info("Database tables initialized.")
+    logger.info("Connecting to Database and initializing tables...")
+    try:
+        async with engine.begin() as conn:
+            await conn.run_sync(Base.metadata.create_all)
+        logger.info("Primary Database tables initialized.")
+    except Exception as e:
+        logger.warning(f"Primary DB connection failed ({e}). Falling back to local SQLite...")
+        import database
+        database.engine = database.get_engine("sqlite+aiosqlite:///./mindgrow.db")
+        database.AsyncSessionLocal.configure(bind=database.engine)
+        engine = database.engine
+        async with engine.begin() as conn:
+            await conn.run_sync(Base.metadata.create_all)
+        logger.info("Fallback SQLite database initialized successfully.")
+
+    # Seed demo users if missing
+    try:
+        from database import AsyncSessionLocal
+        from sqlalchemy import select
+        from models.database import Profile
+        from utils.auth import hash_password
+
+        async with AsyncSessionLocal() as session:
+            result = await session.execute(select(Profile).where(Profile.email == "child@mindgrow.com"))
+            if not result.scalar_one_or_none():
+                child = Profile(
+                    email="child@mindgrow.com",
+                    password_hash=hash_password("password123"),
+                    role="child",
+                    display_name="Leo the Builder"
+                )
+                parent = Profile(
+                    email="parent@mindgrow.com",
+                    password_hash=hash_password("password123"),
+                    role="parent",
+                    display_name="Sarah (Guide)"
+                )
+                session.add_all([child, parent])
+                await session.commit()
+                logger.info("Demo users (child@mindgrow.com, parent@mindgrow.com) seeded.")
+    except Exception as ex:
+        logger.warning(f"Could not seed demo users: {ex}")
 
     yield
     # Shutdown
     await engine.dispose()
     logger.info("Database connection closed.")
+
 
 
 app = FastAPI(

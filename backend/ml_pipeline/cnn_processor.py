@@ -5,7 +5,10 @@ MindGrow — Vision CNN Pipeline (YOLOv8 + MobileNetV2)
 import io
 from typing import Dict, Any, List
 from PIL import Image
-import torch
+try:
+    import torch
+except Exception:
+    torch = None
 from loguru import logger
 from schemas import ExtractedTraits
 

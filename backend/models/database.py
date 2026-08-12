@@ -7,11 +7,14 @@ from datetime import datetime, date
 from sqlalchemy import (
     Column, String, Text, Boolean, Integer, Float,
     DateTime, Date, ForeignKey, UniqueConstraint, CheckConstraint,
-    func,
+    func, JSON, Uuid,
 )
-from sqlalchemy.dialects.postgresql import UUID, JSONB
 from sqlalchemy.orm import relationship
 from database import Base
+
+UUID = Uuid
+JSONType = JSON
+
 
 
 # ── Profiles (Parent + Child) ─────────────────────────────────
@@ -88,8 +91,8 @@ class PhysicalBuild(Base):
     quest_id         = Column(UUID(as_uuid=True), ForeignKey("quests.id"), nullable=True)
     image_url        = Column(Text, nullable=False)
     asset_3d_url     = Column(Text, nullable=True)
-    detected_objects = Column(JSONB, nullable=True)
-    traits           = Column(JSONB, nullable=True)
+    detected_objects = Column(JSONType, nullable=True)
+    traits           = Column(JSONType, nullable=True)
     echo_reaction    = Column(Text, nullable=True)
     subject          = Column(String(20), nullable=True)
     created_at       = Column(DateTime(timezone=True), server_default=func.now(), index=True)

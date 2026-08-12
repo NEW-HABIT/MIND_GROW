@@ -15,7 +15,8 @@ export const useAuthStore = create((set) => ({
     }
     
     try {
-      const user = await api.getMe();
+      const userData = await api.getMe();
+      const user = { ...userData, id: userData.id || userData.user_id };
       set({ user, isAuthenticated: true, isLoading: false, error: null });
     } catch (error) {
       localStorage.removeItem('mindgrow_jwt');
@@ -29,7 +30,7 @@ export const useAuthStore = create((set) => ({
       const data = await api.signIn(email, password);
       localStorage.setItem('mindgrow_jwt', data.access_token);
       set({ 
-        user: { id: data.user_id, role: data.role, display_name: data.display_name },
+        user: { id: data.user_id || data.id, role: data.role, display_name: data.display_name },
         isAuthenticated: true,
         isLoading: false 
       });
@@ -45,7 +46,7 @@ export const useAuthStore = create((set) => ({
       const data = await api.signUp(email, password, displayName, role);
       localStorage.setItem('mindgrow_jwt', data.access_token);
       set({ 
-        user: { id: data.user_id, role: data.role, display_name: data.display_name },
+        user: { id: data.user_id || data.id, role: data.role, display_name: data.display_name },
         isAuthenticated: true,
         isLoading: false 
       });

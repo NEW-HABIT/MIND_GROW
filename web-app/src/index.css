@@ -255,3 +255,69 @@ button {
 .animate-pulse-glow {
   animation: pulse-glow 2s infinite;
 }
+
+/* Wing Flapping Animations for Animated Butterflies */
+@keyframes flap-left {
+  0%, 100% { transform: rotateY(0deg); }
+  50% { transform: rotateY(70deg); }
+}
+
+@keyframes flap-right {
+  0%, 100% { transform: rotateY(0deg); }
+  50% { transform: rotateY(-70deg); }
+}
+
+.wing-left {
+  transform-origin: 50px 50px;
+  animation: flap-left 0.35s infinite ease-in-out;
+}
+
+.wing-right {
+  transform-origin: 50px 50px;
+  animation: flap-right 0.35s infinite ease-in-out;
+}
+
+@keyframes float-gentle {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(3deg); }
+}
+
+.animate-float {
+  animation: float-gentle 4s ease-in-out infinite;
+}
+
+/* Joyful Builder Badges */
+.xp-badge {
+  background: linear-gradient(135deg, #f59e0b 0%, #ec4899 100%);
+  color: #ffffff;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.level-badge {
+  background: linear-gradient(135deg, #10b981 0%, #3b82f6 100%);
+  color: #ffffff;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+.joyful-card {
+  border: 2px solid rgba(255, 255, 255, 0.12);
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.joyful-card:hover {
+  transform: translateY(-4px) scale(1.02);
+  border-color: rgba(236, 72, 153, 0.5);
+  box-shadow: 0 16px 32px rgba(236, 72, 153, 0.2);
+}
+

@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Bot, Sparkles, User, Shield } from 'lucide-react';
+import { Bot, Sparkles, Shield } from 'lucide-react';
 import { useAuthStore } from '../store/authStore';
+import AnimatedButterflies from '../components/AnimatedButterflies';
+import SparkleTrail from '../components/SparkleTrail';
 import './Auth.css';
 
 export default function Auth() {
@@ -25,12 +27,15 @@ export default function Auth() {
       }
       navigate('/dashboard');
     } catch (err) {
-      // Error is handled by store and displayed below
+      // Error is stored in useAuthStore
     }
   };
 
   return (
-    <div className="page-wrapper flex-center auth-page">
+    <div className="page-wrapper flex-center auth-page" style={{ position: 'relative', overflow: 'hidden' }}>
+      <AnimatedButterflies />
+      <SparkleTrail />
+
       <div className="auth-background-effects">
         <div className="glow glow-1 animate-pulse-glow" />
         <div className="glow glow-2 animate-pulse-glow" />
@@ -39,15 +44,16 @@ export default function Auth() {
       <motion.div 
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="glass-panel auth-container"
+        className="glass-panel auth-container joyful-card"
+        style={{ zIndex: 10, border: '2px solid rgba(236, 72, 153, 0.3)' }}
       >
         <div className="auth-header">
-          <div className="logo-container">
-            <Bot size={32} className="logo-icon" />
+          <div className="logo-container" style={{ background: 'linear-gradient(135deg, #ec4899, #6366f1)' }}>
+            <Bot size={32} className="logo-icon" color="#fff" />
           </div>
-          <h1 className="text-gradient">MindGrow</h1>
+          <h1 className="text-gradient">MindGrow 🦋</h1>
           <p className="auth-subtitle">
-            {isLogin ? 'Welcome back to the digital universe.' : 'Start your building journey.'}
+            {isLogin ? 'Welcome back to your creative universe!' : 'Start your awesome building journey today!'}
           </p>
         </div>
 
@@ -69,18 +75,20 @@ export default function Auth() {
                   required={!isLogin}
                 />
                 
-                <div className="role-selector">
+                <div className="role-selector" style={{ marginTop: '12px', display: 'flex', gap: '8px' }}>
                   <button
                     type="button"
                     className={`role-btn ${role === 'child' ? 'active' : ''}`}
                     onClick={() => setRole('child')}
+                    style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}
                   >
-                    <Sparkles size={18} /> Builder (Child)
+                    <Sparkles size={18} /> Builder (Child) 🦋
                   </button>
                   <button
                     type="button"
                     className={`role-btn ${role === 'parent' ? 'active' : ''}`}
                     onClick={() => setRole('parent')}
+                    style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}
                   >
                     <Shield size={18} /> Guide (Parent)
                   </button>
@@ -96,6 +104,7 @@ export default function Auth() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
+            style={{ marginTop: '12px' }}
           />
           
           <input
@@ -105,20 +114,21 @@ export default function Auth() {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             required
+            style={{ marginTop: '12px' }}
           />
 
-          {error && <div className="error-message">{error}</div>}
+          {error && <div className="error-message" style={{ color: '#ef4444', fontSize: '0.9rem', marginTop: '8px' }}>{error}</div>}
 
-          <button type="submit" className="btn-primary auth-submit" disabled={isLoading}>
-            {isLoading ? 'Processing...' : (isLogin ? 'Sign In' : 'Create Account')}
+          <button type="submit" className="btn-primary auth-submit" disabled={isLoading} style={{ width: '100%', marginTop: '20px' }}>
+            {isLoading ? 'Connecting...' : (isLogin ? 'Sign In 🚀' : 'Create Account ✨')}
           </button>
         </form>
 
-        <div className="auth-toggle">
+        <div className="auth-toggle" style={{ marginTop: '20px', textAlign: 'center' }}>
           <span className="text-muted">
             {isLogin ? "Don't have an account? " : "Already have an account? "}
           </span>
-          <button type="button" onClick={() => setIsLogin(!isLogin)} className="toggle-btn text-gradient">
+          <button type="button" onClick={() => setIsLogin(!isLogin)} className="toggle-btn text-gradient" style={{ background: 'none', border: 'none', cursor: 'pointer', fontWeight: 'bold' }}>
             {isLogin ? 'Sign up' : 'Log in'}
           </button>
         </div>

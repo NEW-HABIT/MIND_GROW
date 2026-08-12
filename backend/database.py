@@ -8,17 +8,17 @@ from config import get_settings
 
 settings = get_settings()
 
-# ── Engine ────────────────────────────────────────────────────
-# Neon requires SSL; asyncpg handles it via ssl=require in the URL.
-engine = create_async_engine(
-    settings.database_url,
-    echo=settings.app_env == "development",   # SQL logging in dev
-    pool_size=5,
-    max_overflow=10,
-    pool_pre_ping=True,                        # Handle Neon idle disconnects
-)
+def get_engine(db_url: str):
+    kwargs = {"echo": settings.app_env == "development"}
+    if "sqlite" not in db_url:
+        kwargs.update({"pool_size": 5, "max_overflow": 10, "pool_pre_ping": True})
+    return create_async_engine(db_url, **kwargs)
 
-# ── Session Factory ───────────────────────────────────────────
+try:
+    engine = get_engine(settings.database_url)
+except Exception:
+    engine = get_engine("sqlite+aiosqlite:///./mindgrow.db")
+
 AsyncSessionLocal = async_sessionmaker(
     bind=engine,
     class_=AsyncSession,
