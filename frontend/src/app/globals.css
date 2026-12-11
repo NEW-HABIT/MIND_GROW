@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #f5f3ff;
+  --surface-white: #ffffff;
+  --brand-purple: #6c5ce7;
+  --brand-purple-dark: #5546d6;
+  --brand-teal: #4ecdc4;
+  --text-heading: #1e1b4b;
+  --text-body: #64748b;
+}
+
+body {
+  background: linear-gradient(180deg, #eef2ff 0%, #f7f4ff 45%, #fff9f5 100%);
+  color: var(--text-heading);
+  font-family: "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.clay-card {
+  background: #ffffff;
+  border: 2px solid rgba(108, 92, 231, 0.1);
+  box-shadow:
+    0 14px 30px -10px rgba(99, 91, 255, 0.16),
+    0 5px 0 rgba(108, 92, 231, 0.08);
+}
+
+.clay-pill {
+  box-shadow:
+    0 8px 18px -6px rgba(108, 92, 231, 0.42),
+    0 4px 0 rgba(67, 56, 202, 0.35),
+    inset 0 2px 3px rgba(255, 255, 255, 0.4);
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+
+.clay-pill:active {
+  transform: translateY(2px);
+}
+
+.clay-icon-tile {
+  box-shadow:
+    0 10px 18px -6px rgba(15, 23, 42, 0.16),
+    0 4px 0 rgba(15, 23, 42, 0.08),
+    inset 0 3px 6px rgba(255, 255, 255, 0.85);
+}
+
+@keyframes shimmerSlide {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+.shimmer-bar {
+  background: linear-gradient(90deg, #fde047, #f59e0b, #fde047);
+  background-size: 200% 100%;
+  animation: shimmerSlide 2.6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
