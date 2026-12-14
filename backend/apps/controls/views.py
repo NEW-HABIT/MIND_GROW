@@ -12,6 +12,7 @@ from apps.gamification.models import ChildInventory
 from apps.progress.models import LearningProgress
 from .models import ScreenTimePolicy
 from .services import (
+    build_parent_realtime_analytics,
     build_weekly_usage_breakdown,
     enforce_child_policy,
     get_or_create_policy,
@@ -197,3 +198,12 @@ class ChildDataExportView(APIView):
                 ],
             }
         )
+
+
+class ParentRealtimeAnalyticsView(APIView):
+    """Real-time family-wide and per-child tracking analytics for parents."""
+
+    permission_classes = [IsParentSession]
+
+    def get(self, request):
+        return Response(build_parent_realtime_analytics(request.user))

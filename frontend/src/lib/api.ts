@@ -213,6 +213,88 @@ export interface ScreenPolicyPayload {
   blocked_subject_slugs: string[];
 }
 
+export interface ParentChildAnalytics {
+  id: string;
+  display_name: string;
+  age_band: AgeBand;
+  avatar_id: string;
+  level: number;
+  xp: number;
+  coins: number;
+  consent_status: "pending" | "granted" | "withdrawn";
+  is_active_now: boolean;
+  last_active_at: string | null;
+  current_subject: string;
+  used_minutes_today: number;
+  daily_limit_minutes: number;
+  remaining_minutes_today: number;
+  usage_percent: number;
+  average_quiz_score: number;
+  quiz_pass_rate: number;
+  quizzes_taken: number;
+  topics_mastered: number;
+  topics_in_progress: number;
+  completed_activities_count: number;
+  badges_count: number;
+  blocked_subject_slugs: string[];
+  weekly_usage: Array<{ date: string; label: string; minutes: number }>;
+  subject_mastery: Array<{
+    subject_slug: string;
+    subject: string;
+    average_mastery: number;
+    topics_tracked: number;
+    minutes_7d: number;
+  }>;
+  alerts: Array<{
+    level: "warning" | "info" | "attention" | "success";
+    type: string;
+    message: string;
+  }>;
+}
+
+export interface ParentRealtimeAnalyticsPayload {
+  server_time: string;
+  overview: {
+    total_children: number;
+    active_now_count: number;
+    total_minutes_today: number;
+    total_daily_limit_minutes: number;
+    average_quiz_score: number;
+    total_topics_mastered: number;
+    total_xp: number;
+    total_badges: number;
+  };
+  children: ParentChildAnalytics[];
+  weekly_family_usage: Array<{
+    date: string;
+    label: string;
+    total_minutes: number;
+    by_child: Record<string, number>;
+  }>;
+  subject_breakdown: Array<{
+    subject_slug: string;
+    subject: string;
+    minutes_7d: number;
+    average_mastery: number;
+    topics_tracked: number;
+  }>;
+  live_feed: Array<{
+    id: string;
+    child_id: string;
+    child_name: string;
+    event_kind: "activity" | "quiz" | "reward";
+    title: string;
+    detail: string;
+    subject_slug: string;
+    timestamp: string;
+  }>;
+  insights: Array<{
+    kind: "live" | "strength" | "focus" | "trend";
+    title: string;
+    body: string;
+  }>;
+}
+
 const STORAGE_KEYS = {
   parentAccess: "mindgrow_parent_access",
   childAccess: "mindgrow_child_access",

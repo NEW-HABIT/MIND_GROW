@@ -222,6 +222,7 @@ export function AlphabetTraceGameModal({ activity, onClose, onComplete }: Props)
   }
 
   async function handleClaimReward() {
+    if (completedLetters.size < ALPHABET_DATA.length) return;
     setSaving(true);
     try {
       await onComplete(activity.id);
@@ -229,6 +230,8 @@ export function AlphabetTraceGameModal({ activity, onClose, onComplete }: Props)
       setSaving(false);
     }
   }
+
+  const allLettersCompleted = completedLetters.size >= ALPHABET_DATA.length;
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-indigo-950/55 p-3 backdrop-blur-sm sm:p-4">
@@ -385,15 +388,24 @@ export function AlphabetTraceGameModal({ activity, onClose, onComplete }: Props)
               </button>
             </div>
 
+            {allLettersCompleted && (
+              <div className="rounded-2xl bg-amber-50 p-3 text-center text-xs font-black text-amber-900">
+                <Trophy className="mx-auto mb-1 h-5 w-5 text-amber-500" />
+                All 26 Letters Completed! Claim your reward below! 🎉
+              </div>
+            )}
+
             <button
               onClick={handleClaimReward}
-              disabled={saving || completedLetters.size === 0}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-emerald-500 py-3 text-xs font-extrabold text-white shadow hover:bg-emerald-600 disabled:opacity-50"
+              disabled={saving || !allLettersCompleted}
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-emerald-500 py-3 text-xs font-extrabold text-white shadow hover:bg-emerald-600 disabled:cursor-not-allowed disabled:opacity-50"
             >
               <Sparkles className="h-4 w-4" />
               {saving
                 ? "Saving Reward..."
-                : `Claim +${activity.xp_reward} XP & +${activity.coin_reward} Coins`}
+                : allLettersCompleted
+                  ? `Claim +${activity.xp_reward} XP & +${activity.coin_reward} Coins`
+                  : `Complete All 26 Letters (${completedLetters.size}/26)`}
             </button>
           </div>
         </div>
